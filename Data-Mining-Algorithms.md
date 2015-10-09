@@ -5,7 +5,7 @@ To use Linear Regression
 ```R
 library(rfml)
 # connect to source database
-ml.connect("192.168.33.10", "8030", "admin", "Pass1234")
+ml.connect("localhost", "8000", "myUser", "mypassword")
 # create a ml.data.frame based on search text
 mlDf <- ml.data.frame("försäkringskassan AND alf")
 # create a Linear Model based on the fields score and fitness

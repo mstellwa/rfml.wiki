@@ -1,0 +1,7 @@
+rfml is a MarkLogic Server in-database analytics package for R. 
+
+The purpose of the package is to enable R users to use MarkLogic without deep knowledge of JavaScript/XQuery or the REST API. It goes beyond ODBC and expose a lot of the functionality within MarkLogic.
+
+It is using the [search REST API](http://docs.marklogic.com/REST/GET/v1/search) in combinations with [transformations](http://docs.marklogic.com/guide/rest-dev/transforms). The transform functions is used to extract structure/metadata and to transform the result in a more tabular format, they are also used to apply functions like correlation or linear regression on the result. 
+
+The package is designed to utilize the MarkLogic server as much as possible by pushing processing back to the database and only keeping information about the data on the client.

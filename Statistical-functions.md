@@ -31,13 +31,13 @@ mlDf$newBonus <- mlDf$orderLines1lineTotal * 0.01
 
 summary(mlDf)
 # ====>
-# docUri            score          confidence        fitness      orderLines1orderNumber
+# docUri             score            confidence       fitness          orderLines1orderNumber
 # Length:53          Min.   :109568   Min.   :0.4883   Min.   :0.6711   Min.   :10104.000     
 # Class :character   1st Qu.:109568   1st Qu.:0.4883   1st Qu.:0.6711   1st Qu.:10178.500     
 # Mode  :character   Median :109568   Median :0.4883   Median :0.6711   Median :10259.000     
-# Mean   :109568   Mean   :0.4883   Mean   :0.6711   Mean   :10258.755     
-# 3rd Qu.:109568   3rd Qu.:0.4883   3rd Qu.:0.6711   3rd Qu.:10333.500     
-# Max.   :109568   Max.   :0.4883   Max.   :0.6711   Max.   :10425.000     
+#                    Mean   :109568   Mean   :0.4883   Mean   :0.6711   Mean   :10258.755     
+#                    3rd Qu.:109568   3rd Qu.:0.4883   3rd Qu.:0.6711   3rd Qu.:10333.500     
+#                    Max.   :109568   Max.   :0.4883   Max.   :0.6711   Max.   :10425.000     
 # 
 # orderLines1orderDate orderLines1customerNumber orderLines1customerName orderLines1orderLineNumber
 # Length:53            Min.   :112.000           Length:53               Min.   : 1.000            

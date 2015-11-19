@@ -1,10 +1,11 @@
-MarkLogic supports a large number of statistical function, which are exposed in the rfml package.
+MarkLogic server has a large number of statistical functions built in that the rfml package exposes. 
 
-Currently Correlation, Covariance, Population Covariance, Variance, Population variance, Standard Deviation, Population Standard Deviation and median are implemented.
+## Field level functions
+The built in functions are primary on field level, two or more fields that can be used as inputs. Se further down for information on functions that can be used on the ml.data.frame object.
 
-All above works only on a field level.
+Currently Pearson correlation, Covariance, Population Covariance, Variance, Population variance, Standard Deviation, Population Standard Deviation and median are implemented.
 
-Example:
+Example of field level functions:
 ```R
 library(rfml)
 
@@ -19,8 +20,13 @@ var(mlDf$orderLines1quantityOrdered)
 median(mlDf$orderLines1quantityOrdered)
 sd(mlDf$orderLines1quantityOrdered)
 ```
+## ml.data.frame level functions
 
-In addition summary is also supported.
+In addition to the built in field level functions there is a number of statistical functions that take a ml.data.frame object as input. These functions are as well executed on the server side and only the result are returned.
+
+Currently summary and Pearson Correlation, returns a matrix, are implemented. 
+
+Example using summary:
 ```R
 library(rfml)
 
@@ -55,3 +61,29 @@ summary(mlDf)
 #                        3rd Qu.:43.500             3rd Qu.:102.800      3rd Qu.:3996.220     3rd Qu.:39.962  
 #                        Max.   :49.000             Max.   :152.240      Max.   :6244.070     Max.   :62.441 
 ```
+Example using correlation:
+```
+```R
+library(rfml)
+
+ml.connect("localhost", "8000", "myUser", "myPassword")
+
+mlDf <- ml.data.frame("chevy AND corvette", collection = c("Analytics"))
+mlDf$newBonus <- mlDf$orderLines1lineTotal * 0.01
+
+cor(mlDf)
+# ====>
+#                            score confidence fitness orderLines1orderNumber orderLines1customerNumber orderLines1orderLineNumber orderLines1quantityOrdered orderLines1priceEach  orderLines1lineTotal newBonus            
+# score                      NA    NA         NA      NA                     NA                        NA                         NA                         NA                    NA                   NA                  
+# confidence                 NA    "NaN"      "NaN"   "NaN"                  "NaN"                     "NaN"                      "NaN"                      "NaN"                 "NaN"                "NaN"               
+# fitness                    NA    "NaN"      "NaN"   "NaN"                  "NaN"                     "NaN"                      "NaN"                      "NaN"                 "NaN"                "NaN"               
+# orderLines1orderNumber     NA    "NaN"      "NaN"   "1"                    "-0.214338670460013"      "-0.143251076049049"       "0.00754886447798777"      "0.0732564250423178"  "0.0497897744423624" "0.0497897744423624"
+# orderLines1customerNumber  NA    "NaN"      "NaN"   "-0.214338670460013"   "1"                       "-0.0256412959191317"      "-0.185082438861201"       "-0.0725623378358781" "-0.173405002600938" "-0.173405002600938"
+# orderLines1orderLineNumber NA    "NaN"      "NaN"   "-0.143251076049049"   "-0.0256412959191317"     "1"                        "0.254299093775074"        "0.223933555125861"   "0.280906164982421"  "0.280906164982421" 
+# orderLines1quantityOrdered NA    "NaN"      "NaN"   "0.00754886447798777"  "-0.185082438861201"      "0.254299093775074"        "1"                        "0.124485549689846"   "0.544470147846801"  "0.544470147846801" 
+# orderLines1priceEach       NA    "NaN"      "NaN"   "0.0732564250423178"   "-0.0725623378358781"     "0.223933555125861"        "0.124485549689846"        "1"                   "0.878284086232019"  "0.878284086232019" 
+# orderLines1lineTotal       NA    "NaN"      "NaN"   "0.0497897744423624"   "-0.173405002600938"      "0.280906164982421"        "0.544470147846801"        "0.878284086232019"   "1"                  "1" 
+# newBonus                   NA    "NaN"      "NaN"   "0.0497897744423624"   "-0.173405002600938"      "0.280906164982421"        "0.544470147846801"        "0.878284086232019"   "1"                  "1"                 
+
+```
+

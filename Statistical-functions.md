@@ -1,7 +1,7 @@
 MarkLogic server has a large number of statistical functions built in that the rfml package exposes. 
 
 ## Field level functions
-The built in functions are primary on field level, two or more fields that can be used as inputs. Se further down for information on functions that can be used on the ml.data.frame object.
+The built in functions are primary on field level, one or more fields that can be used as inputs. Se further down for information on functions that can be used on the ml.data.frame object.
 
 Currently Pearson correlation, Covariance, Population Covariance, Variance, Population variance, Standard Deviation, Population Standard Deviation and median are implemented.
 
@@ -15,10 +15,20 @@ mlDf <- ml.data.frame("chevy AND corvette", collection = c("Analytics"))
 mlDf$newBonus <- mlDf$orderLines1lineTotal * 0.01
 
 cor(mlDf$orderLines1quantityOrdered, mlDf$newBonus)
+# ==>
+# [1] 0.5444701
 cov(mlDf$orderLines1quantityOrdered, mlDf$newBonus)
+# ==>
+# [1] 85.9492
 var(mlDf$orderLines1quantityOrdered)
+# ==>
+# [1] 87.51669
 median(mlDf$orderLines1quantityOrdered)
+# ==>
+# [1] 36
 sd(mlDf$orderLines1quantityOrdered)
+# ==>
+# [1] 9.355036
 ```
 ## ml.data.frame level functions
 

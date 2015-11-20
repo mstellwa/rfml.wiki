@@ -6,7 +6,7 @@ It is using the [search REST API](http://docs.marklogic.com/REST/GET/v1/search) 
 
 The package is designed to utilize the MarkLogic server as much as possible by pushing processing back to the database and only keeping information about the data on the client.
 
-Data retrieved from MarkLogic Server is always converted into a tabular format, the package supports both XML and JSON.
+Data retrieved from MarkLogic Server is always converted into a tabular format, the package supports both XML and JSON. 
 
 For example consider the following XML document:
 ```XML
@@ -23,4 +23,11 @@ When viewed using rfml it will look like this:
 iris1Sepal.Length iris1Sepal.Width iris1Petal.Length iris1Petal.Width iris1Species
 6.4               2.9               4.3              1.3              versicolor
 ```
-
+Column names are created based on the level the element is, having the names of the parent elements with a number after before the element name.
+```XML
+<iris><Sepal.Length>
+```
+becomes
+```
+iris1Sepal.Length
+```

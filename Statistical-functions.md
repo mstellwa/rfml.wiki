@@ -9,26 +9,29 @@ Example of field level functions:
 ```R
 library(rfml)
 
-ml.connect("localhost", "8000", "myUser", "myPassword")
+ml.connect()
+# Create a ml.data.frame based on iris, you can upload the iris data set using as.ml.data.frame
+mlIris <- ml.data.frame(collection = "iris")
 
-mlDf <- ml.data.frame("chevy AND corvette", collection = c("Analytics"))
-mlDf$newBonus <- mlDf$orderLines1lineTotal * 0.01
+# Pearson correlation
+cor(mlIris$Sepal.Length, mlIris$Petal.Length)
+# ==>
+# [1] 0.8717538
 
-cor(mlDf$orderLines1quantityOrdered, mlDf$newBonus)
+# Covariance
+cov(mlIris$Sepal.Length, mlIris$Petal.Length)
 # ==>
-# [1] 0.5444701
-cov(mlDf$orderLines1quantityOrdered, mlDf$newBonus)
+# [1] 1.274315
+
+# Variance
+var(mlIris$Sepal.Length)
 # ==>
-# [1] 85.9492
-var(mlDf$orderLines1quantityOrdered)
+# [1] 0.6856935
+
+# Standard derivation
+sd.pop(mlIris$Sepal.Length)
 # ==>
-# [1] 87.51669
-median(mlDf$orderLines1quantityOrdered)
-# ==>
-# [1] 36
-sd(mlDf$orderLines1quantityOrdered)
-# ==>
-# [1] 9.355036
+# [1] 0.8253013
 ```
 ## ml.data.frame level functions
 

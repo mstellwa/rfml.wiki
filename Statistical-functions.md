@@ -29,9 +29,9 @@ var(mlIris$Sepal.Length)
 # [1] 0.6856935
 
 # Standard derivation
-sd.pop(mlIris$Sepal.Length)
+sd(mlIris$Sepal.Length)
 # ==>
-# [1] 0.8253013
+# [1] 0.8280661
 ```
 ## ml.data.frame level functions
 

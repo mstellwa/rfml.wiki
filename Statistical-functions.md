@@ -61,8 +61,6 @@ Example using correlation:
 ```R
 library(rfml)
 
-library(rfml)
-
 ml.connect()
 # Create a ml.data.frame based on iris, you can upload the iris data set using as.ml.data.frame
 mlIris <- ml.data.frame(collection = "iris")

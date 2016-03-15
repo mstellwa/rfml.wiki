@@ -1,5 +1,13 @@
-rfml is a MarkLogic Server in-database analytics package for R. 
-
+---
+title: "Introduction to rfml"
+author: "Mats Stellwall"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to rfml}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
 The purpose of the package is to enable R users to use MarkLogic without deep knowledge of JavaScript/XQuery or the REST API. It goes beyond ODBC and expose a lot of the functionality within MarkLogic.
 
 It is using MarkLogic server built in [REST API](http://docs.marklogic.com/REST) with the use of [REST extensions](http://docs.marklogic.com/guide/rest-dev/extensions). 
@@ -80,11 +88,11 @@ Before you can use rfml against a MarkLogic Server database you need to make sur
 
 You also need to install the REST extensions and library modules; this is needed once for each database that is going to be used with the package.  In order to that you need to use an administrator user or a user with rest-admin role or the following privileges:
 
-* http://marklogic.com/xdmp/privileges/rest-admin
+* rest-admin
 
-* http://marklogic.com/xdmp/privileges/rest-writer
+* rest-writer
 
-* http://marklogic.com/xdmp/privileges/rest-reader
+* rest-reader
 
 The actual installation is done with the ml.init.database function, as in the example below.
 ```R
@@ -95,27 +103,29 @@ ml.init.database("localhost", "8088", "admin", "admin")
 Once the function is done you can start using rfml.
 
 ## Using rfml
-Before data can be selected a call to ml.connect is needed, the function verifies that the database is setup correctly and also saves the connection information to be used by other functions.
+Before data can be selected a call to ml.connect is needed, the function verifies that the database is setup correctly and returns a connection object. You can have multiple connections at the same time.
 ```R
 #create a connection
-ml.connect("localhost","8000", "myuser", "mypassword")
+localConn <- ml.connect("localhost","8000", "myuser", "mypassword")
 ```
 After the connections is done there is multiple ways to select data from the MarkLogic database.
 
 Using a string query, more information around the syntax can be found at http://docs.marklogic.com/guide/search-dev/search-api#id_41745, to search within a collection.
 ```R
 # create a ml.data.frame
-mlIris <- ml.data.frame("setosa", collection = "iris")
+mlIris <- ml.data.frame(localConn, "setosa", collection = "iris")
 ```
-Data can also be selected using simple field level filtering. Currently only == is supported.
+It is also possible to do field level filtering. When using it there a re different requriments depending on the operator used. For ">"  "<"  "!=" "<=" ">=" operators a Element Range Index are needed on the field used, index can be created using the ml.add.index function. "==" can be used without Element Range Indexes.
 ```R
 # create a ml.data.frame object based filtering on the Species field
-mlIris <- ml.data.frame(fieldFilter = "Species == setosa")
-```
+mlIris <- ml.data.frame(localConn, fieldFilter = "Species == setosa")
+# create a ml.data.frame object based filtering on the Petal.Length field, this requires a Element Range Index
+mlIris <- ml.data.frame(localConn, fieldFilter = "Petal.Length > 5")
+``
 There is also possible to upload data to the MarkLogic database, which returns a ml.data.frame object.
 ```R
 # create a ml.data.frame object based on the iris data set
-mlIris <- as.ml.data.frame(iris, "iris")
+mlIris <- as.ml.data.frame(localConn, iris, "iris")
 ```
 No data is pulled back to the client, if not asked for using for example head.
 ```R
@@ -165,3 +175,18 @@ If the data is going to be used with functions not covered with the rfml package
 ```R
 localDf <- as.data.frame(mlIris)
 ```
+You can also create new documents in MarkLogic based on a ml.data.frame.
+```R
+# Generate new documents in MarkLogic Server based on the mlIris ml-data.frame object.
+newIris <- as.ml.data.frame(x=mlIris,name="newIris" )
+head(newIris)
+#    Sepal.Length  Sepal.Width Petal.Length Petal.Width Species     newField newField2 newField3 abs_width
+# 1  6.4           2.9          4.3         1.3         versicolor  1.3       5.6      11.3       1.3
+# 2  5.6           2.9          3.6         1.3         versicolor  1.3       4.9      11.3       1.3
+# 3  6.4           2.8          5.6         2.1         virginica   2.1       7.7      12.1       2.1
+# 4  6.1           2.6          5.6         1.4         virginica   1.4       7.0      11.4       1.4
+# 5  5.6           3.0          4.5         1.5         versicolor  1.5       6.0      11.5       1.5
+# 6  4.7           3.2          1.6         0.2         setosa      0.2       1.8      10.2       0.2
+```
+
+For more examples how how to use the package see the help.

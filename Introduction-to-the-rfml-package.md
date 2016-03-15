@@ -1,13 +1,3 @@
----
-title: "Introduction to rfml"
-author: "Mats Stellwall"
-date: "`r Sys.Date()`"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{Introduction to rfml}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
----
 The purpose of the package is to enable R users to use MarkLogic without deep knowledge of JavaScript/XQuery or the REST API. It goes beyond ODBC and expose a lot of the functionality within MarkLogic.
 
 It is using MarkLogic server built in [REST API](http://docs.marklogic.com/REST) with the use of [REST extensions](http://docs.marklogic.com/guide/rest-dev/extensions). 

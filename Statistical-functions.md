@@ -1,7 +1,7 @@
 MarkLogic server has a large number of statistical functions built in that the rfml package exposes. 
 
 ## Field level functions
-The built in functions are primary on field level, one or more fields that can be used as inputs. Se further down for information on functions that can be used on the ml.data.frame object.
+The built in functions are primary on field level, one or more fields that can be used as inputs. All functions will return a value.
 
 Currently Pearson correlation, Covariance, Population Covariance, Variance, Population variance, Standard Deviation, Population Standard Deviation, Median, Mean, Sum, Max and Min are implemented.
 
@@ -9,9 +9,9 @@ Example of field level functions:
 ```R
 library(rfml)
 
-ml.connect()
+mlLocal <- ml.connect()
 # Create a ml.data.frame based on iris, you can upload the iris data set using as.ml.data.frame
-mlIris <- ml.data.frame(collection = "iris")
+mlIris <- ml.data.frame(mlLocal, collection = "iris")
 
 # Pearson correlation
 cor(mlIris$Sepal.Length, mlIris$Petal.Length)
@@ -35,17 +35,17 @@ sd(mlIris$Sepal.Length)
 ```
 ## ml.data.frame level functions
 
-In addition to the built in field level functions there is a number of statistical functions that take a ml.data.frame object as input. These functions are as well executed on the server side and only the result are returned.
+In addition to the built in field level functions there is a number of statistical functions that take a ml.data.frame object as input. These functions are as well executed on the server side and only the result are returned to the client.
 
-Currently summary and Pearson Correlation, returns a matrix, are implemented. 
+Currently summary and Pearson Correlation are implemented. 
 
 Example using summary:
 ```R
 library(rfml)
 
-ml.connect()
+mlLocal <- ml.connect()
 # Create a ml.data.frame based on iris, you can upload the iris data set using as.ml.data.frame
-mlIris <- ml.data.frame(collection = "iris")
+mlIris <- ml.data.frame(mlLocal, collection = "iris")
 
 summary(mlIris)
 # ====>
@@ -61,9 +61,9 @@ Example using correlation:
 ```R
 library(rfml)
 
-ml.connect()
+mlLocal <- ml.connect()
 # Create a ml.data.frame based on iris, you can upload the iris data set using as.ml.data.frame
-mlIris <- ml.data.frame(collection = "iris")
+mlIris <- ml.data.frame(mlLocal, collection = "iris")
 
 cor(mlIris)
 # ====>
@@ -73,3 +73,4 @@ cor(mlIris)
 # Petal.Length    0.8717538  -0.4284401    1.0000000   0.9628654
 # Petal.Width     0.8179411  -0.3661259    0.9628654   1.0000000
 ```
+For more examples how how to use the package see the help.

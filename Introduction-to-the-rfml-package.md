@@ -14,6 +14,10 @@ Currently rfml is using the following extensions:
 
 * rfml.arules - for doing association mining
 
+* rfml.check - for installation verification
+
+* rfml.collection - for working with collections
+
 In addition, there is two libraries installed:
 
 * rfmlUtilities - helper functions
@@ -100,11 +104,48 @@ localConn <- ml.connect("localhost","8000", "myuser", "mypassword")
 ```
 After the connections is done there is multiple ways to select data from the MarkLogic database.
 
-Using a string query, more information around the syntax can be found at http://docs.marklogic.com/guide/search-dev/search-api#id_41745, to search within a collection.
+Using a string query, more information around the syntax can be found at http://docs.marklogic.com/guide/search-dev/search-api#id_41745.
 ```R
 # create a ml.data.frame
-mlIris <- ml.data.frame(localConn, "setosa", collection = "iris")
+mlIris <- ml.data.frame(localConn, "setosa")
 ```
+Collections are a way of organising documents within a MarkLogic database. To list existing collections.
+```R
+# create a ml.data.frame
+ml.collections(localConn)
+# [[1]]
+# [1] "baskets"
+# 
+# [[2]]
+# [1] "iris"
+
+```
+To get the structure of the documents within a collection.
+```R
+# create a ml.data.frame
+ml.collection.info(localConn, "iris")
+# $name
+# [1] "iris"
+# 
+# $nrows
+# [1] 150
+# 
+# $fields
+#           name         xpath docFormat xmlns
+# 1 Sepal.Length /Sepal.Length      JSON      
+# 2  Sepal.Width  /Sepal.Width      JSON      
+# 3 Petal.Length /Petal.Length      JSON      
+# 4  Petal.Width  /Petal.Width      JSON      
+# 5      Species      /Species      JSON      
+```
+The extracted fields are based on sampling the first 30 results from searching in the collection.nrows are the number of documents that are in the collection.
+
+Collection name can also be used to create a ml.data.frame
+```R
+# create a ml.data.frame
+mlIris <- ml.data.frame(localConn, collection = "iris")
+```
+
 It is also possible to do field level filtering. When using it there a re different requriments depending on the operator used. For ">"  "<"  "!=" "<=" ">=" operators a Element Range Index are needed on the field used, index can be created using the ml.add.index function. "==" can be used without Element Range Indexes.
 ```R
 # create a ml.data.frame object based filtering on the Species field
